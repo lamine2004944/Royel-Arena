@@ -11,8 +11,42 @@
     <link rel="stylesheet" href="../Style/compte.css">
 </head>
 <body>
-    
+    <header class="bg-dark d-flex justify-content-between align-items-center flex-wrap p-3">
+        <a class="logo" href="Index.html#accueil">ROYAL ARENA</a>
+             <nav aria-label="Navigation principale">
+                 <a href="Index.html#accueil">Accueil</a>
+                 <a href="Index.html#club">Club</a>
+                 <a href="Index.html#football">Football</a>
+                 <a href="Index.html#padel">Padel</a>
+                 <a href="connexion.html">Réservation</a>
+                 <a href="Index.html#contact">Contact</a>
+             </nav>
+    </header>
+             
+             <section class="banniere-compte text-white p-5 ">
+                      <h1   class="display-3 mb-0">Mon compte</h1>
+             </section>
+ 
+             <section class="contenu-compte m-3">
+                        <div  class="profil border rounded p-3 text-center"> 
+                              <h2>Mon profil</h2>👤 
+                              <p>Nom : <span id="nom-utilisateur">—</span></p>
+                              <p>E-mail : <span id="email-utilisateur">—</span></p>
+                              <button type="button" class="btn bouton-profil">Modifier mon profil</button>
+                              <button type="button" id="btn-deconnexion" class="btn btn-link text-dark d-block mt-2 mx-auto">Se déconnecter</button>
+                         </div>
+             </section>
 
+                         <div class="m-3 border rounded p-3">
+            <h2 class="titre-reservations pb-2 ">Mes réservations</h2>
+                <p id="liste-reservations">Aucune réservation à venir.</p> 
+                <a href="reservation.html" class="btn bouton-reserver w-100">Réserver un créneau</a>
+                        </div>
+
+             <section class="historique m-3 mt-4 pt-3 border-top">
+                             <h3>Historique</h3>
+                             <p>Aucune réservation passée.</p>
+             </section>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>

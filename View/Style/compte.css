@@ -16,3 +16,48 @@ h1, h2, h3 {
     font-weight: 900;
     font-style: italic;
 }
+/*cssrk*/
+.banniere-compte {
+    background-color: #202020;
+}
+.banniere-compte h1 {
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+}
+.banniere-compte {
+    background-color: #202020;
+     background-image: url("Terrain\ de\ futsal\ intérieur\ panoramique.png");
+  background-size: cover;
+     background-position: center;
+  min-height: 220px;
+display: flex;
+align-items: center;
+}
+.profil h2 {
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 8px;
+}
+.bouton-profil {
+    border: 2px solid #d4af37;
+    font-weight: bold;
+}
+
+.bouton-profil:hover {
+    background-color: #d4af37;
+}
+.profil h2,
+.titre-reservations {
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 8px;
+}
+.bouton-reserver {
+    background-color: #d4af37;
+    color: black;
+    font-weight: bold;
+}
+h2, h3 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+}

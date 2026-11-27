@@ -12,268 +12,345 @@
     <link rel="stylesheet" href="../Style/accueil.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="navbarlogo">
-                <img src="Image/Logo_Royal_Arena_navbar.png" id="logonavbar" alt="Logo Royal Arena">
+    <header class="sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-3 px-lg-5">
+
+      <a class="navbar-brand m-0" href="#accueil">
+        <img src="Image/Logo_Royal_Arena_navbar.png" id="logonavbar" alt="Logo Royal Arena">
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <div class="list1 d-flex flex-column flex-lg-row align-items-center gap-3 gap-lg-4 ms-lg-auto my-3 my-lg-0">
+          <a href="#accueil">Accueil</a>
+          <a href="#club">Club</a>
+          <a href="#football">Football</a>
+          <a href="#padel">Padel</a>
+          <a href="connexion.html">Réservation</a>
+          <a href="#contact">Contact</a>
         </div>
-        <nav class="navbarlist">
-                <div class="list1">
-                    <a href="#accueil">Accueil</a>
-                    <a href="#club">Club</a>
-                    <a href="#football">Football</a>
-                    <a href="#padel">Padel</a>
-                    <a href="connexion.html">Réservation</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <div class="list2">
-                    <a href="connexion.html"> <button class="btn-contour">Connexion</button></a>
-                    <a href="inscription.html"> <button class="btn-or">Inscription</button></a>
-                </div>
 
-        </nav>
-    </header>
+        <div class="list2 d-flex flex-column flex-lg-row align-items-center gap-2 ms-lg-4 mb-3 mb-lg-0">
+          <a href="connexion.html"><button class="btn-contour">Connexion</button></a>
+          <a href="inscription.html"><button class="btn-or">Inscription</button></a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+</header>
     <main class="content">
-        <section id="accueil">
-            <div>
-                <img src="Image/logo-royal-arena.png" id="logo1" alt="Royal Arena Football & Padel">
-            </div>
+      <section id="accueil" class="container-fluid py-4">
+  <div class="row align-items-center justify-content-around g-4">
 
-            <div class="description-accueil">
-                <h1>FOOTBALL <span class="or">&</span> PADEL</h1>
-            <p class="or">Plus qu'un club, une expérience</p>
-            <p>Choisissez vos séance de la semaine en quelques clisc: <br> matchs 5 contre 5, initiation et perfectionnement au padel </p>
-            </div>
-
-        </section>
-        <section>
-           <div id="club">
-            <img src="Image/Royal_Arena_clubint.png" alt="">
-            <img src="Image/Royal_Arena_clubex.png" alt="">
-           </div>
-           <div class="disclub">
-            <h2>Rejoins l'aventure</h2>
-            <p> Un univers sportif, une même passion</p>
-           </div>
-        </section>
-           <section class="football" id="football">
-
-    <div class="football2">
-         <h1>FOOTBALL</h1>
-        <p>DES TERRAINS POUR TOUS<br>LES NIVEAUX</p>
-        <a href="connexion.html" class="bouton">Réserver un terrain →</a>
+    <div class="col-12 col-md-5 text-center">
+      <img src="Image/logo-royal-arena.png" id="logo1"
+           class="img-fluid" alt="Royal Arena Football & Padel">
     </div>
 
+    <div class="col-12 col-md-6 description-accueil text-center text-md-start">
+      <h1>FOOTBALL <span class="or">&</span> PADEL</h1>
+      <p class="or">Plus qu'un club, une expérience</p>
+      <p>Choisissez vos séances de la semaine en quelques clics : <br>
+         matchs 5 contre 5, initiation et perfectionnement au padel</p>
+    </div>
 
-
-        <div class="terrains">
-        <h2>Nos terrains</h2>
-
-        <div class="liste-terrains">
-
-            <article class="carte-terrain">
-            <img src="Image/Arène de football intérieure noire et or-4.png"
-                 alt="Terrain de football en salle">
-
-            <div class="description-terrain">
-                <h3>Football en salle</h3>
-                <span>Indoor</span>
-
-                <p>
-                    Profitez de nos terrains couverts, ouverts toute
-                    l’année, pour jouer dans les meilleures conditions.
-                </p>
-
-                <ul>
-                    <li>Éclairage LED</li>
-                    <li>Sol dernière génération</li>
-                    <li>5 contre 5 / 7 contre 7</li>
-                </ul>
-            </div>
-             </article>
-
-            <article class="carte-terrain">
-                 <img src="Image/Terrain de football doré au crépuscule-2.png"
-                 alt="Terrain de football en extérieur">
-
-                <div class="description-terrain">
-                <h3>Football en extérieur</h3>
-                <span>Outdoor</span>
-
-                <p>
-                    Découvrez nos terrains extérieurs pour profiter
-                    du football dans un cadre moderne et convivial.
-                </p>
-
-                <ul>
-                    <li>Gazon synthétique</li>
-                    <li>Clôture sécurisée</li>
-                    <li>5 contre 5 / 7 contre 7 / 11 contre 11</li>
-                </ul>
-                </div>
-            </article>
-
-        </div>
-         </div>
-        <div class="avantages">
-            <h2>Pourquoi jouer chez nous ?</h2>
-
-        <div class="liste-avantages">
-
-             <article class="avantage">
-                    <span>🏆</span>
-                     <h3>Un cadre premium</h3>
-                    <p>
-                              Des installations modernes et soignées
-                                   pour une expérience unique.
-                     </p>
-             </article>
-
-            <article class="avantage">
-                <span>👥</span>
-                <h3>Tous les niveaux</h3>
-                <p>
-                 Débutants ou confirmés, chacun trouve
-                 sa place chez Royal Arena.
-                </p>
-             </article>
-
-            <article class="avantage">
-                 <span>⭐</span>
-                <h3>Une ambiance conviviale</h3>
-                 <p>
-                     Le foot, c’est aussi le partage,
-                     la passion et les rencontres.
-                 </p>
-            </article>
-        </div>
-
-        </div>
-
-      <div class="reservation">
-             <h2>Prêt à entrer<br>sur le terrain ?</h2>
-
-            <div>
-                    <a href="connexion.html" class="bouton-reservation">
-                     Réserver un terrain →
-                    </a>
-                    <p>Jouez · Partagez · Vivez Royal Arena</p>
-            </div>
-      </div>
+  </div>
 </section>
-        <section class="padel" id="padel">
-            <div class="presentation-padel">
-                    <h1>PADEL</h1>
-                    <h2>Vibre le padel autrement</h2>
-                    <p>
-                        Des terrains modernes, une ambiance unique<br>
-                        et une passion qui nous rassemble. Au Royal Arena,<br>
-                        le padel se vit à tout niveau.
-                    </p>
-                    <a href="connexion.html" class="bouton">
-                    Réserver un terrain →
-                    </a>
+        <section id="clubSection" class="container-fluid py-4">
+  <div id="club" class="row g-3 justify-content-center">
+
+    <div class="col-12 col-md-6">
+      <img src="Image/Royal_Arena_clubint.png" class="img-fluid" alt="Intérieur du club Royal Arena">
+    </div>
+
+    <div class="col-12 col-md-6">
+      <img src="Image/Royal_Arena_clubex.png" class="img-fluid" alt="Extérieur du club Royal Arena">
+    </div>
+
+  </div>
+
+  <div class="disclub text-center">
+    <h2>Rejoins l'aventure</h2>
+    <p>Un univers sportif, une même passion</p>
+  </div>
+</section>
+        <section class="football" id="football">
+
+  <!-- 3A : Bannière -->
+  <div class="football2 py-5">
+    <div class="container">
+      <h1>FOOTBALL</h1>
+      <p>DES TERRAINS POUR TOUS<br>LES NIVEAUX</p>
+      <a href="connexion.html" class="bouton">Réserver un terrain →</a>
+    </div>
+  </div>
+
+  <!-- 3B : Nos terrains -->
+  <div class="terrains py-5">
+    <div class="container">
+      <h2>Nos terrains</h2>
+
+      <div class="row g-4 liste-terrains">
+
+        <div class="col-12 col-lg-6">
+          <article class="carte-terrain h-100">
+            <img src="Image/Arène de football intérieure noire et or-4.png"
+                 class="img-fluid w-100" alt="Terrain de football en salle">
+            <div class="description-terrain">
+              <h3>Football en salle</h3>
+              <span>Indoor</span>
+              <p>Profitez de nos terrains couverts, ouverts toute
+                 l'année, pour jouer dans les meilleures conditions.</p>
+              <ul>
+                <li>Éclairage LED</li>
+                <li>Sol dernière génération</li>
+                <li>5 contre 5 / 7 contre 7</li>
+              </ul>
             </div>
+          </article>
+        </div>
 
-            <div class="terrains-padel">
-                    <article class="terrain interieur">
-                          <h2>Terrains<br>interieur</h2>
-                            <p>
-                                Jouez toute l’année dans nos terrains couverts,
-                                avec un éclairage professionnel et un confort optimal.
-                            </p>
-                            <a href="connexion.html" class="bouton-contour">
-                                En savoir plus →
-                            </a>
-                    </article>
-
-                    <article class="terrain exterieur">
-                            <h2>Terrains<br>exterieur</h2>
-                            <p>
-                                Profitez de nos terrains en plein air
-                                et vivez une expérience unique au coucher du soleil.
-                            </p>
-                            <a href="connexion.html" class="bouton-contour">
-                                En savoir plus →
-                            </a>
-                    </article>
-                </div>
-            <div class="materiel">
-                    <img src="Image/Raquettes de padel noires et dorées-2.png"
-                        alt="Raquettes de padel et balles">
-                    <div class="texte-materiel">
-                        <p class="sous-titre">Équipements & niveaux</p>
-                        <h2>Le bon matériel<br><span>pour ton jeu</span></h2>
-                        <p>
-                            On te fournit tout le matériel nécessaire :
-                            raquettes et balles de qualité. Tu peux aussi
-                            venir avec ton propre équipement si tu préfères.
-                        </p>
-                        <div class="liste-equipements">
-                            <article>
-                                <h3>Raquettes de qualité</h3>
-                                <p>Disponibles sur place, en prêt ou à la location.</p>
-                            </article>
-
-                            <article>
-                                <h3>Balles officielles</h3>
-                                <p>Des balles de qualité pour un meilleur jeu.</p>
-                            </article>
-
-                            <article>
-                                <h3>Tous niveaux</h3>
-                                <p>Débutant ou confirmé, chacun trouve sa place.</p>
-                            </article>
-                        </div>
-                    </div>
+        <div class="col-12 col-lg-6">
+          <article class="carte-terrain h-100">
+            <img src="Image/Terrain de football doré au crépuscule-2.png"
+                 class="img-fluid w-100" alt="Terrain de football en extérieur">
+            <div class="description-terrain">
+              <h3>Football en extérieur</h3>
+              <span>Outdoor</span>
+              <p>Découvrez nos terrains extérieurs pour profiter
+                 du football dans un cadre moderne et convivial.</p>
+              <ul>
+                <li>Gazon synthétique</li>
+                <li>Clôture sécurisée</li>
+                <li>5 contre 5 / 7 contre 7 / 11 contre 11</li>
+              </ul>
             </div>
+          </article>
+        </div>
 
-            <div class="avantages-padel">
-                <div class="titre-avantages">
-                    <p class="sous-titre">Pourquoi choisir Royal Arena ?</p>
-                    <h2>Plus qu’un sport,<br><span>une expérience</span></h2>
-                </div>
+      </div>
+    </div>
+  </div>
 
-                <div class="liste-avantages">
-                    <article>
-                        <h3>Ambiance unique</h3>
-                        <p>Un cadre moderne et convivial.</p>
-                    </article>
+  <!-- 3C : Pourquoi jouer chez nous ? -->
+  <div class="avantages py-5">
+    <div class="container">
+      <h2>Pourquoi jouer chez nous ?</h2>
 
-                    <article>
-                        <h3>Terrains haut de gamme</h3>
-                        <p>Qualité et entretien au quotidien.</p>
-                    </article>
+      <div class="row g-4 liste-avantages">
 
-                    <article>
-                        <h3>Réservation facile</h3>
-                        <p>En ligne ou sur place, en quelques clics.</p>
-                    </article>
+        <div class="col-12 col-md-4">
+          <article class="avantage h-100">
+            <span>🏆</span>
+            <h3>Un cadre premium</h3>
+            <p>Des installations modernes et soignées pour une expérience unique.</p>
+          </article>
+        </div>
 
-                    <article>
-                        <h3>Un club complet</h3> 
-                        <p>Padel et football au même endroit.</p>
-                    </article>
-                </div>
+        <div class="col-12 col-md-4">
+          <article class="avantage h-100">
+            <span>👥</span>
+            <h3>Tous les niveaux</h3>
+            <p>Débutants ou confirmés, chacun trouve sa place chez Royal Arena.</p>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="avantage h-100">
+            <span>⭐</span>
+            <h3>Une ambiance conviviale</h3>
+            <p>Le foot, c'est aussi le partage, la passion et les rencontres.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D : Bandeau de réservation -->
+  <div class="reservation py-5">
+    <div class="container">
+      <div class="row align-items-center justify-content-around g-4 text-center">
+
+        <div class="col-12 col-md-6">
+          <h2>Prêt à entrer<br>sur le terrain ?</h2>
+        </div>
+
+        <div class="col-12 col-md-5">
+          <a href="connexion.html" class="bouton-reservation">Réserver un terrain →</a>
+          <p>Jouez · Partagez · Vivez Royal Arena</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+       <section class="padel" id="padel">
+
+  <!-- 4A : Présentation -->
+  <div class="presentation-padel py-5">
+    <div class="container">
+      <h1>PADEL</h1>
+      <h2>Vibre le padel autrement</h2>
+      <p>
+        Des terrains modernes, une ambiance unique<br>
+        et une passion qui nous rassemble. Au Royal Arena,<br>
+        le padel se vit à tout niveau.
+      </p>
+      <a href="connexion.html" class="bouton">Réserver un terrain →</a>
+    </div>
+  </div>
+
+  <!-- 4B : Terrains intérieur / extérieur -->
+  <div class="terrains-padel py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-lg-6">
+          <article class="terrain interieur h-100">
+            <h2>Terrains<br>intérieur</h2>
+            <p>
+              Jouez toute l'année dans nos terrains couverts,
+              avec un éclairage professionnel et un confort optimal.
+            </p>
+            <a href="connexion.html" class="bouton-contour">En savoir plus →</a>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <article class="terrain exterieur h-100">
+            <h2>Terrains<br>extérieur</h2>
+            <p>
+              Profitez de nos terrains en plein air
+              et vivez une expérience unique au coucher du soleil.
+            </p>
+            <a href="connexion.html" class="bouton-contour">En savoir plus →</a>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4C : Matériel -->
+  <div class="materiel py-4">
+    <div class="container">
+      <div class="row align-items-center g-4">
+
+        <div class="col-12 col-lg-5">
+          <img src="Image/Raquettes de padel noires et dorées-2.png"
+               class="img-fluid w-100" alt="Raquettes de padel et balles">
+        </div>
+
+        <div class="col-12 col-lg-7 texte-materiel">
+          <p class="sous-titre">Équipements &amp; niveaux</p>
+          <h2>Le bon matériel<br><span>pour ton jeu</span></h2>
+          <p>
+            On te fournit tout le matériel nécessaire :
+            raquettes et balles de qualité. Tu peux aussi
+            venir avec ton propre équipement si tu préfères.
+          </p>
+
+          <div class="row g-3 liste-equipements">
+            <div class="col-12 col-md-4">
+              <article>
+                <h3>Raquettes de qualité</h3>
+                <p>Disponibles sur place, en prêt ou à la location.</p>
+              </article>
             </div>
-
-            <div class="banniere-reservation">
-                <div>
-                    <p class="sous-titre">Prêt à jouer ?</p>
-                    <h2>Réserve ton terrain</h2>
-                </div>
-
-                <div class="texte-reservation">
-                    <p>
-                        Rejoins la communauté Royal Arena<br>
-                        et viens vivre le padel autrement.
-                    </p>
-
-                    <a href="connexion.html" class="bouton">
-                        Réserver un terrain →
-                    </a>
-                </div>
+            <div class="col-12 col-md-4">
+              <article>
+                <h3>Balles officielles</h3>
+                <p>Des balles de qualité pour un meilleur jeu.</p>
+              </article>
             </div>
-    </section>
+            <div class="col-12 col-md-4">
+              <article>
+                <h3>Tous niveaux</h3>
+                <p>Débutant ou confirmé, chacun trouve sa place.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4D : Pourquoi choisir Royal Arena ? -->
+  <div class="container my-4">
+    <div class="avantages-padel p-4">
+      <div class="row align-items-center g-4">
+
+        <div class="col-12 col-lg-4 titre-avantages">
+          <p class="sous-titre">Pourquoi choisir Royal Arena ?</p>
+          <h2>Plus qu'un sport,<br><span>une expérience</span></h2>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <div class="row g-3 liste-avantages">
+            <div class="col-6 col-md-3">
+              <article class="h-100">
+                <h3>Ambiance unique</h3>
+                <p>Un cadre moderne et convivial.</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="h-100">
+                <h3>Terrains haut de gamme</h3>
+                <p>Qualité et entretien au quotidien.</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="h-100">
+                <h3>Réservation facile</h3>
+                <p>En ligne ou sur place, en quelques clics.</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="h-100">
+                <h3>Un club complet</h3>
+                <p>Padel et football au même endroit.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4E : Bannière de réservation -->
+  <div class="container mt-4 mb-5">
+    <div class="banniere-reservation p-4 p-md-5">
+      <div class="row align-items-center g-4">
+
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <p class="sous-titre">Prêt à jouer ?</p>
+          <h2>Réserve ton terrain</h2>
+        </div>
+
+        <div class="col-12 col-md-6 texte-reservation">
+          <p>
+            Rejoins la communauté Royal Arena<br>
+            et viens vivre le padel autrement.
+          </p>
+          <a href="connexion.html" class="bouton">Réserver un terrain →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
      <section class="contact" id="contact">
     <h2>CONTACTEZ-NOUS</h2>
     <p class="contact-sub">Une question, une réservation spéciale ? Écris-nous ou appelle-nous.</p>

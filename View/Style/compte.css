@@ -17,47 +17,125 @@ h1, h2, h3 {
     font-style: italic;
 }
 /*cssrk*/
+/* BANNIERE COMPTE */
 .banniere-compte {
+    background-image: url("../Html/Image/Stade\ nocturne\ sous\ les\ projecteurs.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     background-color: #202020;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+/* TITRE MON COMPTE */
 .banniere-compte h1 {
-    font-weight: bold;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
+    text-align: center;
+} 
+/* BLOC MON PROFIL */
+.profil {
+    background-color: #181818;
+    border: 1px solid #D4AF37 !important;
+    border-radius: 12px !important;
+    padding: 25px !important;
+    max-width: 500px;
+    margin: 30px auto;
 }
-.banniere-compte {
-    background-color: #202020;
-     background-image: url("Terrain\ de\ futsal\ intérieur\ panoramique.png");
-  background-size: cover;
-     background-position: center;
-  min-height: 220px;
-display: flex;
-align-items: center;
-}
+/* TITRE MON PROFIL */
 .profil h2 {
-    border-bottom: 2px solid #d4af37;
-    padding-bottom: 8px;
+    color: #D4AF37;
+    font-size: 25px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
 }
+/* INFORMATIONS DU PROFIL */
+.profil p {
+    color: #F8F8F8;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+/* BOUTON MODIFIER MON PROFIL */
 .bouton-profil {
-    border: 2px solid #d4af37;
+    background-color: #D4AF37;
+    color: #0B0B0B;
     font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: 0.3s;
 }
 
 .bouton-profil:hover {
-    background-color: #d4af37;
+    background-color: #B8962E;
+    color: #FFFFFF;
 }
-.profil h2,
+/* BOUTON SE DECONNECTER */
+#btn-deconnexion {
+    color: #D4AF37 !important;
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+#btn-deconnexion:hover {
+    color: #FFFFFF !important;
+    text-decoration: underline;
+}
+/* BLOC MES RESERVATIONS */
+.reservations {
+    background-color: #181818;
+    border: 1px solid #D4AF37 !important;
+    border-radius: 12px !important;
+    padding: 25px !important;
+}
+/* TITRE MES RESERVATIONS */
 .titre-reservations {
-    border-bottom: 2px solid #d4af37;
-    padding-bottom: 8px;
-}
-.bouton-reserver {
-    background-color: #d4af37;
-    color: black;
-    font-weight: bold;
-}
-h2, h3 {
-    font-family: "Montserrat", sans-serif;
+    color: #D4AF37;
+    font-size: 25px;
     font-weight: 800;
-    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+/* TEXTE DES RESERVATIONS */
+#liste-reservations {
+    color: #F8F8F8;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+/* BOUTON RESERVER */
+.bouton-reserver {
+    background-color: #D4AF37;
+    color: #0B0B0B;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.bouton-reserver:hover {
+    background-color: #B8962E;
+    color: #FFFFFF;
+}
+/* TITRE HISTORIQUE */
+.historique h3 {
+    color: #D4AF37;
+    font-size: 23px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+/* TEXTE HISTORIQUE */
+.historique p {
+    color: #F8F8F8;
+    font-size: 15px;
+    margin-bottom: 0;
 }

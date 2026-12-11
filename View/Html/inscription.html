@@ -15,7 +15,7 @@
         <h2>Inscription</h2>
         <p class="sous-titre">Créer mon espace</p>
 
-        <form action="connexion.html" method="post">
+        <form id="form-inscription" method="post">
 
             <div class="champ">
                 <label for="nom">Nom</label>
@@ -31,19 +31,23 @@
                 <label for="email">Adresse e-mail</label>
                 <input type="email" id="email" name="email" placeholder="exemple@mail.com" autocomplete="email" required>
             </div>
+             <div class="champ">
+                <label for="telephone">Numéro téléphone</label>
+                 <input type="tel" id="telephone" name="telephone" placeholder="06666666666" autocomplete="tel" required>
+            </div>
 
             <div class="champ">
-                <label for="mdp">Mot de passe</label>
-                <input type="password" id="mdp" name="mdp" placeholder="Votre mot de passe" autocomplete="new-password" minlength="8" required>
+                     <label for="mdp">Mot de passe</label>
+                    <input type="password" id="mdp" name="mot_de_passe" placeholder="Votre mot de passe" autocomplete="new-password" minlength="8" required>
             </div>
 
             <div class="champ">
                 <label for="mdp2">Confirmer le mot de passe</label>
-                <input type="password" id="mdp2" name="mdp2" placeholder="Confirmez votre mot de passe" autocomplete="new-password" minlength="8" required>
+                <input type="password" id="mdp2" name="confirmation" placeholder="Confirmez votre mot de passe" autocomplete="new-password" minlength="8" required>
             </div>
+           <p id="message" style="color:#d4af37; text-align:center;"></p>
+        <button type="submit" class="btn">S'INSCRIRE</button>
 
-            <a href="principale.html"><button type="submit" class="btn">S'INSCRIRE</button>
-</a>
             <p class="ou">ou</p>
 
             <div class="reseaux">
@@ -55,5 +59,6 @@
         </form>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="../../controler/java script/inscription.js"></script>
 </body>
 </html>

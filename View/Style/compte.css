@@ -92,8 +92,8 @@ h1, h2, h3 {
 /* BLOC MES RESERVATIONS */
 .reservations {
     background-color: #181818;
-    border: 1px solid #D4AF37 !important;
-    border-radius: 12px !important;
+    border: 1px solid #D4AF37 ;
+    border-radius: 12px ;
     padding: 25px !important;
 }
 /* TITRE MES RESERVATIONS */

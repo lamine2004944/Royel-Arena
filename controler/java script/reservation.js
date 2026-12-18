@@ -1,32 +1,13 @@
-// ----- État de la réservation -----
 const state = {
   sport: 'football',
   date: null,
   slot: null,
-  players: 10
+  creneaux: {},
+  capacite: null,
+  prix: null,
+  chargement: false,
+  erreur: ''
 };
-
-// Effectifs proposés pour chaque sport
-const PLAYER_OPTIONS = {
-  football: [10, 14, 22],
-  padel: [4, 8]
-};
-
-// Format de jeu associé à chaque effectif
-const FORMATS = {
-  football: { 10: '5v5', 14: '7v7', 22: '11v11' },
-  padel: { 4: '2v2', 8: '4v4' }
-};
-
-// Effectifs jouables selon l'état du/des terrain(s) sur le créneau
-//  - libre : terrain entier disponible
-//  - demi  : une moitié occupée (le 11v11 n'est plus possible)
-//  - complet : terrain occupé
-const AVAILABILITY_RULES = {
-  football: { libre: [10, 14, 22], demi: [10, 14], complet: [] },
-  padel:    { libre: [4, 8],       demi: [4],       complet: [] }
-};
-const STATES = ['libre', 'demi', 'complet'];
 
 const SLOTS = {
   'MATIN': ['08:00', '09:00', '10:00', '11:00'],
@@ -42,13 +23,59 @@ const today = new Date();
 today.setHours(0, 0, 0, 0);
 let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
-// ----- Sélection du sport -----
+function toISO(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+function estDisponible(time) {
+  return !!(state.creneaux[time] && state.creneaux[time].disponible);
+}
+
+// ----- Appel au serveur : créneaux libres -----
+async function chargerCreneaux() {
+  state.creneaux = {};
+  state.erreur = '';
+
+  if (!state.date) {
+    renderAll();
+    return;
+  }
+
+  state.chargement = true;
+  renderAll();
+
+  try {
+    const url = `../../model/disponibilites.php?sport=${state.sport}&date=${toISO(state.date)}`;
+    const reponse = await fetch(url);
+    const resultat = await reponse.json();
+
+    if (resultat.succes) {
+      resultat.creneaux.forEach(c => { state.creneaux[c.debut] = c; });
+      state.capacite = resultat.capacite;
+      state.prix = resultat.prix;
+    } else {
+      state.erreur = resultat.message;
+    }
+  } catch (e) {
+    state.erreur = 'Erreur de communication avec le serveur.';
+  }
+
+  state.chargement = false;
+  if (state.slot && !estDisponible(state.slot)) state.slot = null;
+  renderAll();
+}
+
+// ----- Sport -----
 document.querySelectorAll('.sport-card').forEach(card => {
   card.addEventListener('click', () => {
     document.querySelectorAll('.sport-card').forEach(c => c.classList.remove('selected'));
     card.classList.add('selected');
     state.sport = card.dataset.sport;
-    renderAll();
+    state.slot = null;
+    state.capacite = null;
+    chargerCreneaux();
   });
 });
 
@@ -79,13 +106,12 @@ function renderCalendar() {
     btn.className = 'day';
     btn.textContent = d;
     btn.disabled = date < today;
-
     if (state.date && sameDay(date, state.date)) btn.classList.add('selected');
 
     btn.addEventListener('click', () => {
       state.date = date;
       state.slot = null;
-      renderAll();
+      chargerCreneaux();
     });
     grid.appendChild(btn);
   }
@@ -100,18 +126,6 @@ document.getElementById('nextMonth').addEventListener('click', () => {
   renderCalendar();
 });
 
-// ----- Disponibilités (simulation) -----
-// À remplacer par un appel à ton back-end : quels effectifs sont libres
-// pour un sport, une date et un créneau donnés.
-function getSlotState(date, time, sport) {
-  const offset = sport === 'padel' ? 7 : 0;
-  return STATES[(date.getDate() + parseInt(time, 10) + offset) % 3];
-}
-
-function getAvailablePlayers(date, time, sport) {
-  return AVAILABILITY_RULES[sport][getSlotState(date, time, sport)];
-}
-
 // ----- Créneaux -----
 function renderSlots() {
   const container = document.getElementById('slots');
@@ -120,25 +134,26 @@ function renderSlots() {
     container.innerHTML = `<p class="slots-empty">Choisis d'abord une date pour voir les créneaux.</p>`;
     return;
   }
+  if (state.chargement) {
+    container.innerHTML = `<p class="slots-empty">Chargement des créneaux...</p>`;
+    return;
+  }
+  if (state.erreur) {
+    container.innerHTML = `<p class="slots-empty">${state.erreur}</p>`;
+    return;
+  }
 
   container.innerHTML = Object.entries(SLOTS).map(([label, times]) => `
     <div class="slot-group">
       <h4>${label}</h4>
       <div class="slot-list">
         ${times.map(t => {
-          const available = getAvailablePlayers(state.date, t, state.sport);
-          const full = available.length === 0;
           const selected = state.slot === t ? 'selected' : '';
-          return `<button class="slot ${selected}" data-time="${t}" ${full ? 'disabled' : ''}>${t}</button>`;
+          return `<button class="slot ${selected}" data-time="${t}" ${estDisponible(t) ? '' : 'disabled'}>${t}</button>`;
         }).join('')}
       </div>
     </div>
   `).join('');
-
-  // Si le créneau sélectionné n'est plus disponible (ex. changement de sport), on le retire
-  if (state.slot && getAvailablePlayers(state.date, state.slot, state.sport).length === 0) {
-    state.slot = null;
-  }
 
   container.querySelectorAll('.slot').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -148,80 +163,57 @@ function renderSlots() {
   });
 }
 
-// ----- Effectifs (disponibilité selon le créneau) -----
-function currentAvailable() {
-  if (state.date && state.slot) {
-    return getAvailablePlayers(state.date, state.slot, state.sport);
+// ----- Infos terrain -----
+function renderInfo() {
+  let texte = '🏟 Choisis une date pour voir le terrain et son prix.';
+  if (state.capacite) {
+    texte = `🏟 Terrain entier : ${state.capacite} joueurs • ${state.prix} € l'heure.`;
+    if (state.slot && state.creneaux[state.slot]) {
+      const n = state.creneaux[state.slot].terrains_libres;
+      texte += ` ${n} terrain${n > 1 ? 's' : ''} libre${n > 1 ? 's' : ''} à ${state.slot}.`;
+    }
   }
-  return PLAYER_OPTIONS[state.sport];
+  document.getElementById('playersHint').textContent = texte;
 }
 
-function renderPlayers() {
-  const all = PLAYER_OPTIONS[state.sport];
-  const available = currentAvailable();
-
-  // Si l'effectif choisi n'est plus disponible, on prend la première option libre
-  if (!available.includes(state.players)) {
-    state.players = available.length ? available[0] : all[0];
-  }
-
-  const container = document.getElementById('playerOptions');
-  container.innerHTML = all.map(n => {
-    const ok = available.includes(n);
-    const selected = n === state.players ? 'selected' : '';
-    return `
-      <button class="player-option ${selected}" data-players="${n}" ${ok ? '' : 'disabled'}>
-        <strong>${n}</strong>
-        <small>${FORMATS[state.sport][n]}${ok ? '' : ' • indispo'}</small>
-      </button>`;
-  }).join('');
-
-  container.querySelectorAll('.player-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.players = Number(btn.dataset.players);
-      renderAll();
-    });
-  });
-
-  const hint = state.slot
-    ? `👥 Effectifs disponibles à ${state.slot} : ${available.join(', ')} joueurs`
-    : `👥 Choisis un créneau pour voir les effectifs disponibles.`;
-  document.getElementById('playersHint').textContent = hint;
-}
-
-// ----- Bouton "Voir les disponibilités" -----
-document.getElementById('btnCheck').addEventListener('click', () => {
+// ----- Réservation -----
+document.getElementById('btnCheck').addEventListener('click', async () => {
   const feedback = document.getElementById('feedback');
 
-  if (!state.date) {
-    feedback.textContent = 'Merci de choisir une date.';
-    return;
-  }
-  if (!state.slot) {
-    feedback.textContent = 'Merci de choisir un créneau.';
-    return;
-  }
+  if (!state.date) { feedback.textContent = 'Merci de choisir une date.'; return; }
+  if (!state.slot) { feedback.textContent = 'Merci de choisir un créneau.'; return; }
 
-  const available = getAvailablePlayers(state.date, state.slot, state.sport);
-  if (!available.includes(state.players)) {
-    feedback.textContent = `Ce créneau n'est pas disponible pour ${state.players} joueurs.`;
-    return;
+  const donnees = new FormData();
+  donnees.append('sport', state.sport);
+  donnees.append('date', toISO(state.date));
+  donnees.append('heure_debut', state.slot);
+
+  feedback.textContent = 'Réservation en cours...';
+
+  try {
+    const reponse = await fetch('../../model/reserver.php', { method: 'POST', body: donnees });
+    const resultat = await reponse.json();
+
+    if (resultat.succes) {
+      const dateStr = state.date.toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      feedback.textContent =
+        `✅ ${resultat.terrain} réservé le ${dateStr} à ${state.slot} (${resultat.capacite} joueurs). Prix : ${resultat.prix} €`;
+      state.slot = null;
+    } else {
+      feedback.textContent = resultat.message;
+    }
+    chargerCreneaux();
+  } catch (e) {
+    feedback.textContent = 'Erreur de communication avec le serveur.';
   }
-
-  const dateStr = state.date.toLocaleDateString('fr-FR', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-  });
-  const sportName = state.sport === 'football' ? 'Football' : 'Padel';
-
-  feedback.textContent =
-    `✅ ${sportName} • ${dateStr} à ${state.slot} • ${state.players} joueurs (${FORMATS[state.sport][state.players]}) — Terrain disponible !`;
 });
 
-// ----- Rendu global -----
 function renderAll() {
   renderCalendar();
   renderSlots();
-  renderPlayers();
+  renderInfo();
 }
 
 renderAll();

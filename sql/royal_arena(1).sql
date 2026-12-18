@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : ven. 11 déc. 2026 à 10:56
+-- Généré le : ven. 18 déc. 2026 à 07:22
 -- Version du serveur : 10.11.19-MariaDB
 -- Version de PHP : 8.4.28
 
@@ -33,8 +33,16 @@ CREATE TABLE `reservations` (
   `heure_debut` time NOT NULL,
   `heure_fin` time NOT NULL,
   `id_utilisateur` int(11) NOT NULL,
-  `id_terrain` int(11) NOT NULL
+  `id_terrain` int(11) NOT NULL,
+  `annule` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `reservations`
+--
+
+INSERT INTO `reservations` (`id_reservation`, `date_reservation`, `heure_debut`, `heure_fin`, `id_utilisateur`, `id_terrain`, `annule`) VALUES
+(1, '2026-12-20', '16:00:00', '17:00:00', 1, 13, 0);
 
 -- --------------------------------------------------------
 
@@ -142,7 +150,7 @@ ALTER TABLE `utilisateurs`
 -- AUTO_INCREMENT pour la table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `id_reservation` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_reservation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `sports`

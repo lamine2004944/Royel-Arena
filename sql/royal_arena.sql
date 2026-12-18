@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : ven. 18 déc. 2026 à 07:22
+-- Généré le : ven. 18 déc. 2026 à 11:55
 -- Version du serveur : 10.11.19-MariaDB
 -- Version de PHP : 8.4.28
 
@@ -36,13 +36,6 @@ CREATE TABLE `reservations` (
   `id_terrain` int(11) NOT NULL,
   `annule` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Déchargement des données de la table `reservations`
---
-
-INSERT INTO `reservations` (`id_reservation`, `date_reservation`, `heure_debut`, `heure_fin`, `id_utilisateur`, `id_terrain`, `annule`) VALUES
-(1, '2026-12-20', '16:00:00', '17:00:00', 1, 13, 0);
 
 -- --------------------------------------------------------
 
@@ -104,13 +97,6 @@ CREATE TABLE `utilisateurs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Déchargement des données de la table `utilisateurs`
---
-
-INSERT INTO `utilisateurs` (`id_utilisateur`, `nom`, `prenom`, `email`, `telephone`, `mot_de_passe_hash`, `date_inscription`) VALUES
-(1, 'GRARADJI', 'Lamine', 'AZERTY@gmail.com', '0123456789', '$2y$10$Pnq4u98DLRyl23G40btCzerkPsWR26AYcrLogbZsYxF4MB/cVMvra', '2026-12-11 07:07:52');
-
---
 -- Index pour les tables déchargées
 --
 
@@ -119,8 +105,8 @@ INSERT INTO `utilisateurs` (`id_utilisateur`, `nom`, `prenom`, `email`, `telepho
 --
 ALTER TABLE `reservations`
   ADD PRIMARY KEY (`id_reservation`),
-  ADD UNIQUE KEY `id_terrain` (`id_terrain`,`date_reservation`,`heure_debut`),
-  ADD KEY `id_utilisateur` (`id_utilisateur`);
+  ADD KEY `id_utilisateur` (`id_utilisateur`),
+  ADD KEY `idx_terrain` (`id_terrain`);
 
 --
 -- Index pour la table `sports`
@@ -150,7 +136,7 @@ ALTER TABLE `utilisateurs`
 -- AUTO_INCREMENT pour la table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `id_reservation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_reservation` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `sports`
@@ -168,7 +154,7 @@ ALTER TABLE `terrains`
 -- AUTO_INCREMENT pour la table `utilisateurs`
 --
 ALTER TABLE `utilisateurs`
-  MODIFY `id_utilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_utilisateur` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Contraintes pour les tables déchargées
